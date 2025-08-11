@@ -1,12 +1,11 @@
 package pageobjects;
 
-import org.openqa.selenium.WebElement;
-
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 public class LoginPage {
 	
@@ -24,6 +23,9 @@ public class LoginPage {
 	
 	@FindBy(name="signon")
 	WebElement loginBtn;
+
+    @FindBy(partialLinkText = "Sign Out")
+    private WebElement signOutLink;
 	
 	public LoginPage(WebDriver driver) {
 		this.driver = driver;
@@ -44,4 +46,12 @@ public class LoginPage {
 		
 		logger.info("User signed into JpetStore");
 	}
+
+    public boolean isLoggedIn() {
+        try {
+            return signOutLink.isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }

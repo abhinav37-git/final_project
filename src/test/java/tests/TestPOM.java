@@ -16,6 +16,7 @@ import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
 import pageobjects.CheckoutPage;
+import pageobjects.ConfigUtil;
 import pageobjects.HomePage;
 import pageobjects.LoginPage;
 import pageobjects.ProductPage;
@@ -23,9 +24,8 @@ import pageobjects.SearchPage;
 
 public class TestPOM {
 	
-	private static final Logger logger = LogManager.getLogger(TestPOM.class);
+		private static final Logger logger = LogManager.getLogger(TestPOM.class);
 	WebDriver driver;
-    String url = "https://petstore.octoperf.com";
 	
 	@Parameters("browser")
 	@BeforeClass
@@ -40,7 +40,7 @@ public class TestPOM {
 		
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
 		driver.manage().window().maximize();
-		driver.get(url);
+		driver.get(ConfigUtil.getUrl());
 	}
 	
 	@DataProvider(name="loginData")
@@ -62,11 +62,12 @@ public class TestPOM {
         logger.debug("Entered the store");
 		
         login.login(username, password);
+        Assert.assertTrue(login.isLoggedIn(), "Login did not succeed (Sign Out not visible)");
         logger.debug("Login Complete");
 		
-        search.searchProduct("Fish");
-        search.openFirstSearchResultProduct();
-        logger.info("Searched and opened first Fish product");
+        		search.searchProduct(ConfigUtil.getSearchTerm());
+		search.openFirstSearchResultProduct();
+		logger.info("Searched and opened first " + ConfigUtil.getSearchTerm() + " product");
 		
         product.addToCart();
         logger.info("Added product to cart");
@@ -74,8 +75,10 @@ public class TestPOM {
         product.checkout();
         logger.info("Proceed to checkout page");
 
-        checkout.fillBillingDetailsAndContinue("ABC", "XYZ", "901 San Antonio Road", "Palo Alto", "CA", "94303", "USA");
-        logger.info("Billing details submitted");
+        // Billing details are prefilled on this app, just continue
+        Assert.assertTrue(checkout.isPaymentDetailsVisible(), "Payment Details page not visible after checkout");
+        checkout.clickContinueOnBilling();
+        logger.info("Billing page continued");
 
         checkout.confirmOrder();
         logger.info("Order confirmed");
