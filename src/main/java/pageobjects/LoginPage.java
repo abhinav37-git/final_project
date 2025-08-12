@@ -54,4 +54,10 @@ public class LoginPage {
             return false;
         }
     }
+    
+    public void signOut() {
+        logger.info("Signing out user");
+        signOutLink.click();
+        logger.info("User signed out successfully");
+    }
 }

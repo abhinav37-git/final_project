@@ -1,6 +1,7 @@
 package pageobjects;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -16,8 +17,9 @@ public class SearchPage {
     @FindBy(xpath="//input[@name='keyword']/following-sibling::input[@name='searchProducts']")
     WebElement searchBtn;
     
-    // First product link in the results table (e.g., productId like FI-SW-01)
-    @FindBy(css = "#Catalog a[href*='viewProduct']")
+
+
+    @FindBy(css = "#Catalog table tbody tr td a[href*='viewProduct']")
     private WebElement firstProductLink;
 	
 	public SearchPage(WebDriver driver) {
@@ -36,7 +38,8 @@ public class SearchPage {
 
     public void openFirstSearchResultProduct() {
         logger.info("Opening first product from search results");
-        firstProductLink.click();
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", firstProductLink);
     }
 }
 

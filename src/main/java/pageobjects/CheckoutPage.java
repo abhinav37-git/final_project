@@ -11,14 +11,20 @@ public class CheckoutPage {
     @FindBy(name = "newOrder")
     private WebElement continueBtn;
 
-    @FindBy(css = "#Catalog a.Button[href*='newOrder&confirmed=true']")
+    // Confirm button on the order confirmation page
+    @FindBy(css = "a.Button[href*='confirmed=true']")
     private WebElement confirmBtn;
 
     @FindBy(xpath = "//th[contains(text(),'Payment Details')]")
     private WebElement paymentDetailsHeader;
 
-    @FindBy(css = "#Content ul.messages li")
+    // Thank you message after order confirmation
+    @FindBy(css = "ul.messages li")
     private WebElement thankYouMessage;
+    
+    // Return to Main Menu link after order confirmation
+    @FindBy(css = "#BackLink a[href*='Catalog.action']")
+    private WebElement returnToMainMenuLink;
 
     public CheckoutPage(WebDriver driver) {
         this.driver = driver;
@@ -43,5 +49,9 @@ public class CheckoutPage {
         } catch (Exception e) {
             return false;
         }
+    }
+    
+    public void returnToMainMenu() {
+        returnToMainMenuLink.click();
     }
 }

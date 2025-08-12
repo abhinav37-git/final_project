@@ -65,7 +65,7 @@ public class TestPOM {
         Assert.assertTrue(login.isLoggedIn(), "Login did not succeed (Sign Out not visible)");
         logger.debug("Login Complete");
 		
-        		search.searchProduct(ConfigUtil.getSearchTerm());
+        search.searchProduct(ConfigUtil.getSearchTerm());
 		search.openFirstSearchResultProduct();
 		logger.info("Searched and opened first " + ConfigUtil.getSearchTerm() + " product");
 		
@@ -85,6 +85,14 @@ public class TestPOM {
 
         Assert.assertTrue(checkout.isThankYouMessageDisplayed(), "Thank you confirmation was not displayed");
         logger.info("Order submitted and Thank You message verified");
+        
+        // Return to main menu after order confirmation
+        checkout.returnToMainMenu();
+        logger.info("Returned to main menu");
+        
+        // Sign out
+        login.signOut();
+        logger.info("User signed out successfully");
 	}
 	
 	@AfterClass

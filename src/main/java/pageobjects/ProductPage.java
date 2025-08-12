@@ -10,11 +10,10 @@ public class ProductPage {
 	
 	WebDriver driver;
 	
-    // After opening a product (e.g., Goldfish), the item table shows "Add to Cart" links
-    @FindBy(css = "#Catalog a.Button[href*='addItemToCart']")
+    // Add to Cart button on the product details page
+    @FindBy(css = "a.Button[href*='addItemToCart']")
     WebElement addToCartBtn;
-	
-    // In Cart page
+
     @FindBy(css = "#Cart a.Button[href*='newOrderForm']")
     WebElement proceedToCheckoutBtn;
 	
@@ -23,11 +22,11 @@ public class ProductPage {
 		PageFactory.initElements(driver, this);
 	}
 	
-	public void checkout() {
-        proceedToCheckoutBtn.click();
-	}
-	
 	public void addToCart() {
 		addToCartBtn.click();
+	}
+
+	public void checkout() {
+		proceedToCheckoutBtn.click();
 	}
 }
