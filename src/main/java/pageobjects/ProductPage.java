@@ -1,32 +1,40 @@
 package pageobjects;
 
+import java.time.Duration;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.PageFactory;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ProductPage {
-	
-	WebDriver driver;
-	
-    // Add to Cart button on the product details page
-    @FindBy(css = "a.Button[href*='addItemToCart']")
-    WebElement addToCartBtn;
+    WebDriver driver;
+    
+    public ProductPage(WebDriver driver) {
+        this.driver = driver;
+    }
+    
+    public void addToCart() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        
 
-    @FindBy(css = "#Cart a.Button[href*='newOrderForm']")
-    WebElement proceedToCheckoutBtn;
-	
-	public ProductPage(WebDriver driver) {
-		this.driver = driver;
-		PageFactory.initElements(driver, this);
-	}
-	
-	public void addToCart() {
-		addToCartBtn.click();
-	}
+        if (!driver.getCurrentUrl().contains("viewProduct")) {
+            WebElement firstProduct = driver.findElement(By.cssSelector("#Catalog table tbody tr td a[href*='viewProduct']"));
+            firstProduct.click();
+            
 
-	public void checkout() {
-		proceedToCheckoutBtn.click();
-	}
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        
+
+        WebElement addToCartButton = wait.until(ExpectedConditions.elementToBeClickable(
+            By.cssSelector("a.Button[href*='addItemToCart']")));
+        
+        addToCartButton.click();
+    }
 }
